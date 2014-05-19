@@ -1,4 +1,4 @@
-# Welcome to the FITeagle Bootstrap WIKI
+# FITeagle Bootstrap Wiki
 
 The purpose of this wiki is to help new developers to get started.
 
