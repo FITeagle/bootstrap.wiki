@@ -1,3 +1,41 @@
+h3. Some initial proposal
+
+# I think for now the only JMS properties that should be set are:
+## "setStringProperty(METHOD_TYPE, TYPE)" - see attached list: Request, Create, Configure, Release, Inform, Discover
+## "setJMSCorralationID(CORR_ID)" - to reply to a specific request (e.g. for the REST API)
+
+This means that all services should set their filter to receive Discover messages, and e.g. east-bound services should also get Inform messages, while north-bound services (aka adapters) should also get Create, Configure and Release messages. This might lead to some needless parsing but we can optimize later on.
+
+# The JMS messages should be JMS TextMessages and contain the actual information as TTL serialized RDF graphs. Examples are:
+
+bc.. 
+---------------------
+:IncomingMessage rdf:type fiteagle:Configure .
+<http://url/to/our/fiteagle/installation#MyNewMotor123 motor:rpm "23" .>
+---------------------
+p. 
+
+or
+
+bc.. 
+---------------------
+:IncomingMessage rdf:type fiteagle:Create .
+:MyNewMotor123 rdf:type motor:Motor ;
+                       fiteagle:implementedBy <http://url/to/our/fiteagle/installation#MotorGarage1> ;
+                       rdfs:label "a new motor in garage 1" .
+
+:MyOtherNewMotor rdf:type motor:Motor ;
+                       rdfs:label "a new motor to be instantiated at a resource (aka adapter) that can create motor:Motor resources" .
+---------------------
+
+p. 
+
+
+# A view from the federation point of view is given at http://federation.av.tu-berlin.de/fed4fire/lod/federation.html (also see attached screenshot). The actual data look like this ( https://github.com/open-multinet/playground-rspecs-ontology/blob/master/data/example-federation-fed4fire.ttl ) and the underlying ontology for federations is this one ( https://github.com/open-multinet/playground-rspecs-ontology/blob/master/ontologies/omn.ttl ). Next steps are the ontology for testbeds and fiteagle internal.
+
+
+
+
 h3. Q:
 
 "all services should set their filter to receive Discover messages". What does this mean? Micro services import and use the jms.MessageListener() to listen to all circulated messages and filter them using a local method within the class.
@@ -128,5 +166,4 @@ In your example, are the MotorGarage and Motor the same or two different ones?
 h3. A:
 
 There was one MotorGarage (aka as motor adapter) that created two Motors (aka as motor resource).
-
 
