@@ -1,4 +1,4 @@
-The maven repository is located at fiteagle.org/maven.
+The maven repository is located at (fiteagle.org/maven).
 
 
 How to change the Parent pom that its changes are commited to the fiteagle repository:
