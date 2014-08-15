@@ -74,3 +74,16 @@ Now http://fiteagleinternal#ADeployedMotorAdapter1 will update the information i
 ========================================
 
 Now service that listens to INFORM messages will parse this information. E.g. the RDF storage will be updated.
+
+
+Q:
+I think it is a lot more effective to work with correlation IDs instead of sending INFORM messages to everyone producing a lot of traffic.
+
+A:
+*# The CorrelationID should be set to allow a mapping to synchronous calls in e.g. REST APIs. See for example https://github.com/FITeagle/core/blob/master/repo/src/main/java/org/fiteagle/core/repo/dm/ResourceRepositoryREST.java#L135
+
+*# Not all services receive INFORM messages (e.g. an adapter should not care about theses messages). Also filters could be optimized to include messages that have no correlation ID.
+
+*# In is intended to have a point-to-multipoint communication (e.g. the logger should in parallel receive this information)
+
+*# To have a more efficient architecture, a new topic should be created for each resource (this is what FRCP does). But this makes the architecture more complicated and I first want to get it working - doesn't have to be that performant.
