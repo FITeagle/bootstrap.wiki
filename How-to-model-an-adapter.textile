@@ -4,6 +4,7 @@ bc.. puts "This style (notice the double dot) handles blank lines."
 puts "This is the second line of code."
 
 p.
+
 puts "This is the fourth."
 
 
