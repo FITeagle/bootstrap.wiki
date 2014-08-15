@@ -85,9 +85,11 @@ Now service that listens to INFORM messages will parse this information. E.g. th
 
 
 h3. Q:
+
 I think it is a lot more effective to work with correlation IDs instead of sending INFORM messages to everyone producing a lot of traffic.
 
 h3. A:
+
 *# The CorrelationID should be set to allow a mapping to synchronous calls in e.g. REST APIs. See for example https://github.com/FITeagle/core/blob/master/repo/src/main/java/org/fiteagle/core/repo/dm/ResourceRepositoryREST.java#L135
 
 *# Not all services receive INFORM messages (e.g. an adapter should not care about theses messages). Also filters could be optimized to include messages that have no correlation ID.
@@ -98,9 +100,11 @@ h3. A:
 
 
 h3. Q:
+
 When sends a RA an INFORM message? Only once implemented and integrated, periodically, or once Discover message is circulated?
 
 h3. A:
+
 It depends. It should send an INFORM message when:
 
 # it gets deployed (since the adapter creates an instance of its own at startup)
