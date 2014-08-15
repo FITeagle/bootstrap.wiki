@@ -2,7 +2,7 @@ h3. Some initial proposal
 
 get the information model via:
 
-bc.
+bc. 
 curl -LH "Accept:text/turtle" http://fiteagle.org/ontology
 
 # I think for now the only JMS properties that should be set are:
