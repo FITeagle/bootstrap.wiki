@@ -52,6 +52,7 @@ Now we could send a configuration message from the north like this:
 
 :ARunningMotor rdf:type motor:Motor ;
 			   motor:rpm 23 .
+
 ========================================
 
 Now every service that listens to CONFIGURE messages (e.g. adapters) has to check whether it can do anything with the URI http://fiteagleinternal#ARunningMotor - most probably only the adapter http://fiteagleinternal#ADeployedMotorAdapter1 will handle this message. Yes, it might be more efficient to have a orchestrator instead that forwards the message to the correct adapter.
