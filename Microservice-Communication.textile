@@ -77,7 +77,7 @@ bc.. ========================================
 			   motor:rpm 23 .
 ========================================
 
-p.
+p. 
 
 Now service that listens to INFORM messages will parse this information. E.g. the RDF storage will be updated.
 
