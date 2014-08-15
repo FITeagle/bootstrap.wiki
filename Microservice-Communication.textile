@@ -19,7 +19,7 @@ So the general idea is, that FITeagle2 just work on a large graph and updates (I
 
 * There is no "Describe" message or method. As soon as you deploy an adapter (or when an adapter receives a JMS DISCOVER TextMessage), it pushes an INFORM message to the bus. The content would look like this (might not be syntactically 100% correct):
 
-========================================
+bc.. ========================================
 @prefix fiteagle: <http:/fiteagle.org/ontology#> .
 @prefix motor: <http://example.org/motor/ontology#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -36,6 +36,8 @@ So the general idea is, that FITeagle2 just work on a large graph and updates (I
 		      motor:isDynamic true;
                       motor:rpm 23 .
 ========================================
+
+p. 
 
 This tells the message bus that:
 
