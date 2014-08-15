@@ -203,13 +203,13 @@ p.
 
 
 "(classname)Boxtypes(title tooltip)":http://en.wikipedia.org/wiki/Abox
-* The T-Box
+The T-Box
 # The properties ":implementedBy" / ":implements" are a bit more specific for motors (not really necessary, but handy)
 # We've two new properties: ":isDynamic" and ":rpm" for Motors
 # We've two classes: ":Motor" and ":MotorGarage" (aka Motor Adapter)
 
 
-* The A-Box
+The A-Box
 # We've one example of an instantiated Motor Garage / Adapter called ":MyFirstMotorGarage" that can instantiate/implement motors. Therefore it is easy to find adapters that could create ":Motor" instances like this:
 
 bc.. 
