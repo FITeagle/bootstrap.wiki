@@ -10,4 +10,5 @@ The purpose of this wiki is to help new developers to get started.
 ### Informations
 
 [How to maven](How to maven)
+
 [How to model an adapter](How to model an adapter) 
