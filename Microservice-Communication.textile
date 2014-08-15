@@ -1,5 +1,10 @@
 h3. Some initial proposal
 
+get the information model via:
+
+bc.
+curl -LH "Accept:text/turtle" http://fiteagle.org/ontology
+
 # I think for now the only JMS properties that should be set are:
 ## "setStringProperty(METHOD_TYPE, TYPE)" - see attached list: Request, Create, Configure, Release, Inform, Discover
 ## "setJMSCorralationID(CORR_ID)" - to reply to a specific request (e.g. for the REST API)
