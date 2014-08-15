@@ -3,7 +3,7 @@ h1. The Folowing is the a simple example to model the a motor adapter:
 bc.. puts "This style (notice the double dot) handles blank lines."
 puts "This is the second line of code."
 
-p.
+bc.
 
 puts "This is the fourth."
 
