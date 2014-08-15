@@ -1,4 +1,5 @@
-[Boxes] (http://en.wikipedia.org/wiki/Abox)
+"(classname)link text(title tooltip)":http://en.wikipedia.org/wiki/Abox
+
 
 # The T-Box
 ## The properties ":implementedBy" / ":implements" are a bit more specific for motors (not really necessary, but handy)
