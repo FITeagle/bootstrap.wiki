@@ -213,7 +213,7 @@ p.
 
 ## We've one example of an instantiated Motor Garage / Adapter called ":MyFirstMotorGarage" that can instantiate/implement motors. Therefore it is easy to find adapters that could create ":Motor" instances like this:
 
-bc. 
+bc..
 =================
 prefix fiteagle: <http://fiteagle.org/ontology#> 
 prefix motor: <http://motor.example.org/> 
