@@ -1,0 +1,18 @@
+# The T-Box
+## The properties ":implementedBy" / ":implements" are a bit more specific for motors (not really necessary, but handy)
+## We've two new properties: ":isDynamic" and ":rpm" for Motors
+## We've two classes: ":Motor" and ":MotorGarage" (aka Motor Adapter)
+
+
+3. The A-Box
+
+3.1. We've one example of an instantiated Motor Garage / Adapter called ":MyFirstMotorGarage" that can instantiate/implement motors. Therefore it is easy to find adapters that could create ":Motor" instances like this:
+
+=================
+prefix fiteagle: <http://fiteagle.org/ontology#> 
+prefix motor: <http://motor.example.org/> 
+
+SELECT ?subject WHERE { ?subject fiteagle:implements motor:Motor }
+=================
+
+3.2. We've two motor instances ":OneMotor" and ":SecondMotor". Both are ":implementedBy" the above mentioned adapter.
