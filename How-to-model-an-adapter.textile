@@ -213,11 +213,14 @@ p.
 
 ## We've one example of an instantiated Motor Garage / Adapter called ":MyFirstMotorGarage" that can instantiate/implement motors. Therefore it is easy to find adapters that could create ":Motor" instances like this:
 
+bc. 
 =================
 prefix fiteagle: <http://fiteagle.org/ontology#> 
 prefix motor: <http://motor.example.org/> 
 
 SELECT ?subject WHERE { ?subject fiteagle:implements motor:Motor }
 =================
+
+p. 
 
 ## We've two motor instances ":OneMotor" and ":SecondMotor". Both are ":implementedBy" the above mentioned adapter.
