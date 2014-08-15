@@ -9,4 +9,4 @@ The purpose of this wiki is to help new developers to get started.
 
 ## Using maven
 
-[How to maven]
+[How to maven](How to maven)
