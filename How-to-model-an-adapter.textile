@@ -1,4 +1,4 @@
-h3. The Folowing is the a simple example to model a motor adapter:
+h3. The Folowing depicts a simple example on how to model a motor adapter:
 
 bc.. @prefix : <http://motor.example.org/> .
 @prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
