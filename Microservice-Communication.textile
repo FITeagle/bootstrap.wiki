@@ -1,7 +1,7 @@
-Q:
+h2. Q:
 "all services should set their filter to receive Discover messages". What does this mean? Micro services import and use the jms.MessageListener() to listen to all circulated messages and filter them using a local method within the class.
 
-A:
+h2. A:
 we've to start with an approach (which we can optimize later on). My proposal is that all services listen to the message bus and set a very rough filter. See https://github.com/FITeagle/core/blob/master/repo/src/main/java/org/fiteagle/core/repo/dm/ResourceRepositoryMDB.java#L23 how to do this.
 So the general idea is, that FITeagle2 just work on a large graph and updates (INFORM messages) are persisted in a triple store. Examples:
 
@@ -82,10 +82,10 @@ p.
 Now service that listens to INFORM messages will parse this information. E.g. the RDF storage will be updated.
 
 
-Q:
+h2. Q:
 I think it is a lot more effective to work with correlation IDs instead of sending INFORM messages to everyone producing a lot of traffic.
 
-A:
+h2. A:
 *# The CorrelationID should be set to allow a mapping to synchronous calls in e.g. REST APIs. See for example https://github.com/FITeagle/core/blob/master/repo/src/main/java/org/fiteagle/core/repo/dm/ResourceRepositoryREST.java#L135
 
 *# Not all services receive INFORM messages (e.g. an adapter should not care about theses messages). Also filters could be optimized to include messages that have no correlation ID.
@@ -93,3 +93,28 @@ A:
 *# In is intended to have a point-to-multipoint communication (e.g. the logger should in parallel receive this information)
 
 *# To have a more efficient architecture, a new topic should be created for each resource (this is what FRCP does). But this makes the architecture more complicated and I first want to get it working - doesn't have to be that performant.
+
+
+h2. Q:
+When sends a RA an INFORM message? Only once implemented and integrated, periodically, or once Discover message is circulated?
+
+h2. A:
+It depends. It should send an INFORM message when:
+
+# it gets deployed (since the adapter creates an instance of its own at startup)
+# it receives a monitoring information that it wants to forward
+# it receives a DISCOVER message
+
+# You've to distinguish between an instance of an adapter (e.g. MotorGarage instance) and an instance of a resource that can be created by an adapter (e.g. Motor instance). But at the end all are resources that might can instantiate other resources.
+
+h2. Q:
+ in case the resource adapter that sends the inform message has already created several resources that are running, shall the inform message list all of them (as in your example, the inform message includes two informative messages, a MotorGarage is to be deployed and a Motor is running, both by the RA sending the inform message)?
+
+h2. A:
+It depends. I think after a DISCOVER message it should return all the information. After a other messages only the new/updated information.
+
+> In your example, are the MotorGarage and Motor the same or two different ones? 
+
+There was one MotorGarage (aka as motor adapter) that created two Motors (aka as motor resource).
+
+
