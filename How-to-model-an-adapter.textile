@@ -20,7 +20,7 @@ h1. The Folowing is the a simple example to model the a motor adapter:
 
 #################################################################
 #
-#    Annotation properties
+####Annotation properties
 #
 #################################################################
 
