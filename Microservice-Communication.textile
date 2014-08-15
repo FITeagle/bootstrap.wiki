@@ -6,7 +6,7 @@ h3. Some initial proposal
 
 This means that all services should set their filter to receive Discover messages, and e.g. east-bound services should also get Inform messages, while north-bound services (aka adapters) should also get Create, Configure and Release messages. This might lead to some needless parsing but we can optimize later on.
 
-# The JMS messages should be JMS TextMessages and contain the actual information as TTL serialized RDF graphs. Examples are:
+* The JMS messages should be JMS TextMessages and contain the actual information as TTL serialized RDF graphs. Examples are:
 
 bc.. 
 ---------------------
@@ -32,7 +32,7 @@ bc..
 p. 
 
 
-# A view from the federation point of view is given at http://federation.av.tu-berlin.de/fed4fire/lod/federation.html (also see attached screenshot). The actual data look like this ( https://github.com/open-multinet/playground-rspecs-ontology/blob/master/data/example-federation-fed4fire.ttl ) and the underlying ontology for federations is this one ( https://github.com/open-multinet/playground-rspecs-ontology/blob/master/ontologies/omn.ttl ). Next steps are the ontology for testbeds and fiteagle internal.
+* A view from the federation point of view is given at http://federation.av.tu-berlin.de/fed4fire/lod/federation.html (also see attached screenshot). The actual data look like this ( https://github.com/open-multinet/playground-rspecs-ontology/blob/master/data/example-federation-fed4fire.ttl ) and the underlying ontology for federations is this one ( https://github.com/open-multinet/playground-rspecs-ontology/blob/master/ontologies/omn.ttl ). Next steps are the ontology for testbeds and fiteagle internal.
 
 
 
