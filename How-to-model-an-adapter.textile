@@ -5,6 +5,11 @@ puts "This is the second line of code."
 
 puts "This is the fourth."
 
+bc. puts "This style (notice the single dot) stops at the first blank line."
+puts "This is the second line of code."
+
+This is not code.
+
 
 
 @prefix : <http://motor.example.org/> .
