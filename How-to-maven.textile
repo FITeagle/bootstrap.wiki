@@ -1,6 +1,21 @@
 The maven repository is located [http://fiteagle.org/maven] (http://fiteagle.org/maven).
 
 
+setup ~/m2/settings.xml
+
+cb.
+<settings xmlns="http://maven.apache.org/SETTINGS/1.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+  <servers>
+    <server>
+      <id>fiteagle</id>
+      <username>name</username>
+      <password>pw</password>
+    </server>
+  </servers>
+</settings>
+
+
 How to change the Parent pom that its changes are commited to the fiteagle repository:
 
 1. Checkout the bootstrap repo
