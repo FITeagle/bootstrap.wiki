@@ -1,1 +1,1 @@
-[](https://github.com/FITeagle/api/blob/master/src/main/resources/ontologies/fiteagle/ontology.ttl)
+[Model](https://github.com/FITeagle/api/blob/master/src/main/resources/ontologies/fiteagle/ontology.ttl)
