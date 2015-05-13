@@ -1,3 +1,7 @@
+# Firewall Setup
+
+Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow access to TCP port ```9990```.
+
 # Bootstrap
 
 Installing, running and testing FITeagle 2 is as easy as executing:
