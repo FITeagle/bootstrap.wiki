@@ -18,4 +18,6 @@ Now the FITeagle should use the new certificate. Test it by opening [https://loc
 
 # Setup meta information
 
+First, edit the file ```.fiteagle/fiteagle.properties``` and change the name spaces to the one that applies to your setup.
+
 # Setup resources
