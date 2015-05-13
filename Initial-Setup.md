@@ -10,7 +10,7 @@ After about 3 to 10 minutes everything should work.
 
 In order to officially join a federation, a proper certificate has to be created. For this edit the files ```bootstrap/bin/createNewServerCert.cfg``` and ```bootstrap/bin/createNewServerCert.sh``` and execute them later. 
 Then, execute
-```cp ssl.keystore server/wildfly/standalone/configuration/jetty-ssl.keystore``` and restart FITeagle by executing ```./bootstrap/fiteagle.sh stopJ2EE && ./bootstrap/fiteagle.sh startJ2EE```.
+```cp ssl.keystore server/wildfly/standalone/configuration/jetty-ssl.keystore``` and restart FITeagle by executing ```./bootstrap/fiteagle.sh restartJ2EE```.
 Now the FITeagle should use the new certificate. Test it by opening [https://localhost:8443](https://localhost:8443).
 
 # Setup meta information
