@@ -1,0 +1,11 @@
+# Preparation
+
+Checkout [https://github.com/fiteagle/adapters](https://github.com/fiteagle/adapters)/ and follow the instructions to compile the adapters.
+
+# Build your own
+
+To build your own resource adapter, duplicate the [motor adapter](https://github.com/FITeagle/adapters/tree/master/motor) and follow the next steps.
+
+## Change the static module information
+
+## Change the static resource meta information
