@@ -8,4 +8,12 @@ To build your own resource adapter, duplicate the [motor adapter](https://github
 
 ## Change the static module information
 
+(to be described)
+
 ## Change the static resource meta information
+
+(to be described)
+
+## Change the delivery mechanisms hooks
+
+(to be described)
