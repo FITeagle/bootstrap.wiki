@@ -18,8 +18,11 @@ cd fiteagle-bootstrap/docker
 docker build --no-cache --tag=fiteagle2bin .
 docker run -d --name=ft2 -p 8443:8443
 ```
-
 now the FITeagle2 service is reachable via [https://localhost:8443/](https://localhost:8443/)
+
+## helper script
+We provide a script to setup, deploy and maintain a Docker installation of FITeagle. 
+Start the process by running ```curl -fsSL https://github.com/FITeagle/bootstrap/raw/master/bin/docker_watcher.sh | bash -s -- -f```
 
 # Native installation
 ## Firewall Setup
