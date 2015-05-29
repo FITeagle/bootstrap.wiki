@@ -1,8 +1,32 @@
-# Firewall Setup
+There are multiple ways to install FITeagle 2:
+ * native installation with maven for **development**
+ * Docker based deployment for **production**
+
+# Docker deployment
+**Note**: for the docker deployment we need a x64 based linux system.
+## Preperation
+ * install docker. for ubuntu type ```apt-get install docker-io```
+Allow a single incoming TCP connection that will be forwared to the running fiteagle docker image. 
+
+## Docker image creation and execution
+currently there is no pre-build version available in the docker hub however we provide a `Dockerfile` to easily build your own Docker image. 
+The `Dockerfile` uses the bootstrap script to install the dependencies and the latest FITeagle binaries from our snapshot repository. 
+
+```shell
+git checkout https://github.com/FITeagle/bootstrap.git fiteagle-bootstrap
+cd fiteagle-bootstrap/docker
+docker build --no-cache --tag=fiteagle2bin .
+docker run -d --name=ft2 -p 8443:8443
+```
+
+now the FITeagle2 service is reachable via [https://localhost:8443]
+
+# Native installation
+## Firewall Setup
 
 Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow access to TCP port ```9990```.
 
-# Bootstrap
+## Bootstrap
 
 Installing, running and testing FITeagle 2 is as easy as executing:
 
@@ -10,14 +34,14 @@ Installing, running and testing FITeagle 2 is as easy as executing:
 
 After about 3 to 10 minutes everything should work.
 
-# Setup certificate
+## Setup certificate
 
 In order to officially join a federation, a proper certificate has to be created. For this edit the files ```bootstrap/bin/createNewServerCert.cfg``` and ```bootstrap/bin/createNewServerCert.sh``` and execute the later using the password ```jetty6```. 
 Then, copy one file (```cp ssl.keystore server/wildfly/standalone/configuration/jetty-ssl.keystore```) and restart FITeagle (```./bootstrap/fiteagle.sh restartJ2EE```).
 Now the FITeagle should use the new certificate. Test it by opening [https://localhost:8443](https://localhost:8443) and look at the certificate.
 
-# Setup meta information
+## Setup meta information
 
 First, edit the file ```.fiteagle/fiteagle.properties``` and change the name spaces to the one that applies to your setup.
 
-# Setup resources
+## Setup resources
