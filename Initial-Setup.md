@@ -6,7 +6,7 @@ There are multiple ways to install FITeagle 2:
 **Note**: for the docker deployment we need a x64 based linux system.
 ## Preperation
  * install docker. for ubuntu type ```apt-get install docker-io```
-Allow a single incoming TCP connection that will be forwared to the running fiteagle docker image. 
+ * Allow a single incoming TCP connection that will be forwared to the running fiteagle docker image. 
 
 ## Docker image creation and execution
 currently there is no pre-build version available in the docker hub however we provide a `Dockerfile` to easily build your own Docker image. 
