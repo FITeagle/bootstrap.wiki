@@ -19,7 +19,7 @@ docker build --no-cache --tag=fiteagle2bin .
 docker run -d --name=ft2 -p 8443:8443
 ```
 
-now the FITeagle2 service is reachable via [https://localhost:8443]
+now the FITeagle2 service is reachable via [https://localhost:8443/](https://localhost:8443/)
 
 # Native installation
 ## Firewall Setup
