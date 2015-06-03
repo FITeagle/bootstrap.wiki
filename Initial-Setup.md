@@ -13,7 +13,7 @@ currently there is no pre-build version available in the docker hub however a `D
 The `Dockerfile` uses the bootstrap script to install the dependencies and the latest FITeagle binaries from our snapshot repository. 
 
 ```shell
-git checkout https://github.com/FITeagle/bootstrap.git fiteagle-bootstrap
+git clone https://github.com/FITeagle/bootstrap.git fiteagle-bootstrap
 cd fiteagle-bootstrap/docker
 docker build --no-cache --tag=fiteagle2bin .
 docker run -d --name=ft2 -p 8443:8443
