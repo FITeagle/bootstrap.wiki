@@ -52,4 +52,7 @@ First, edit the file ```.fiteagle/fiteagle.properties``` and change the name spa
 
 Now update your Testbed-Ontology and your needed Config-Files with the given methods [here](https://github.com/FITeagle/api/blob/master/README.md)
 
+In order to get a properly working adapter/testbed/service/sfa please read the respective README of each component you want to deploy:
+[SFA](https://github.com/FITeagle/sfa) | [Adapter](https://github.com/FITeagle/adapters) | 
+[Testbed-Ontology](https://github.com/FITeagle/core)
 ## Setup resources
