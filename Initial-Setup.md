@@ -50,4 +50,6 @@ Now the FITeagle should use the new certificate. Test it by opening [https://loc
 
 First, edit the file ```.fiteagle/fiteagle.properties``` and change the name spaces to the one that applies to your setup.
 
+Now update your Testbed-Ontology and your needed Config-Files with the given methods [here](https://github.com/FITeagle/api/blob/master/README.md)
+
 ## Setup resources
