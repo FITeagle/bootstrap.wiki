@@ -7,7 +7,7 @@ We apply Continous Delivery (CD) to ensure high quality of our FITeagle toolkit.
 * Slice Authority (ProtoGeni): https://demo.fiteagle.org:8443/sfa/api/sa/v1
 
 # Demo Request RSpec
-You can play around with the available resource returned in the `ListResources()` method call. One particular example is a virtual `Motor` that can be instantiated by a virtual `Motor Garage`. This `Motor` then has a number of properties that can be read or modified.
+You can play around with the available resource returned in the `ListResources()` method call. The Aggregate Manager understand both, default GENI RSpecs and Open-Multinet graphs. One particular example is a virtual `Motor` that can be instantiated by a virtual `Motor Garage`. This `Motor` then has a number of properties that can be read or modified.
 ```
 <rspec 
     type="request" xmlns="http://www.geni.net/resources/rspec/3">
