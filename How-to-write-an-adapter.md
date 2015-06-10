@@ -8,7 +8,7 @@ To build your own resource adapter, duplicate the [motor adapter](https://github
 
 ## Change the static module information
 
-(to be described)
+- MotorAdapter: find static adapterModel, change accordingly to your new resource type
 
 ## Change the static resource meta information
 
