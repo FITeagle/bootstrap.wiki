@@ -1,8 +1,12 @@
 # Table of Contents
 
-* [Native installation](#Native-installation)
-** [Firewall Setup](#Firewall-Setup)
-* [Docker deployment](#Docker-deployment)
+* [Preface](#preface)
+  * [Firewall Setup](#firewall-Setup)
+* [Native installation](#native-installation)
+  * [Bootstrap](#bootstrap)
+  * [Folder layout](#folders)
+  * [Create certificate](#setup-certificate)
+* [Docker deployment](#docker-deployment)
 
 # Preface
 
@@ -10,11 +14,11 @@ There are multiple ways to install FITeagle 2:
  * Native installation with maven for **development**
  * Docker based deployment for **production**
 
-# Native installation
-
 ## Firewall Setup
 
 Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow access to TCP port ```9990```.
+
+# Native installation
 
 ## Bootstrap
 Installing, running and testing FITeagle 2 is as easy as executing:
