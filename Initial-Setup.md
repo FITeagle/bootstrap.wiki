@@ -1,6 +1,54 @@
 There are multiple ways to install FITeagle 2:
- * native installation with maven for **development**
+ * Native installation with maven for **development**
  * Docker based deployment for **production**
+
+# Native installation
+
+## Firewall Setup
+
+Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow access to TCP port ```9990```.
+
+## Bootstrap
+Installing, running and testing FITeagle 2 is as easy as executing:
+
+    curl -fsSL fiteagle.org/bootstrap | bash -s init deployFT2 deployFT2sfa testFT2sfa
+
+This should look like this:
+
+![](img/fiteagle_install_command.png)
+
+After about 3 to 10 minutes everything has been downloaded, extracted, configured at tested. As a result, the SFA tests should all be green and pop up on your screen:
+
+![](img/fiteagle_install_sfa_check.png)
+
+## Folders
+
+The following directories should have been created:
+ * **adapters**: The southbound resource adaption layer.
+ * **api**: A lightweight shared API specification for each FITeagle module.
+ * **bootstrap**: Everything needed to get everything up and running as quick as possible. E.g., the script you executed above.
+ * **core**: The core modules used in FITeagle. E.g., user management, reservations, configuration, authentication, ...
+ * **native**: Everything native to FITeagle that does not relate to other standards.
+ * **server**: The running WildFly installation, log files, etc.
+ * **sfa**: The SFA northbound delivery mechanism.
+ * **tmp**: Downloaded binaries and configuration files. Acts also as a cache for the next setup.
+
+## Setup certificate
+
+In order to officially join a federation, a proper certificate has to be created. For this edit the files ```bootstrap/bin/createNewServerCert.cfg``` and ```bootstrap/bin/createNewServerCert.sh``` and execute the later using the password ```jetty6```. 
+Then, copy one file (```cp ssl.keystore server/wildfly/standalone/configuration/jetty-ssl.keystore```) and restart FITeagle (```./bootstrap/fiteagle.sh restartJ2EE```).
+Now the FITeagle should use the new certificate. Test it by opening [https://localhost:8443](https://localhost:8443) and look at the certificate.
+
+## Setup meta information
+
+First, edit the file ```.fiteagle/fiteagle.properties``` and change the name spaces to the one that applies to your setup.
+
+Now update your Testbed-Ontology and your needed Config-Files with the given methods [here](https://github.com/FITeagle/api/blob/master/README.md)
+
+In order to get a properly working adapter/testbed/service/sfa please read the respective README of each component you want to deploy:
+[SFA](https://github.com/FITeagle/sfa) | [Adapter](https://github.com/FITeagle/adapters) | 
+[Testbed-Ontology](https://github.com/FITeagle/core)
+## Setup resources
 
 # Docker deployment
 **Note**: for the docker deployment a x64 based linux system is needed.
@@ -26,33 +74,3 @@ Start the process by running
 ```
 curl -fsSL https://github.com/FITeagle/bootstrap/raw/master/bin/docker_watcher.sh | bash -s -- -f
 ```
-
-# Native installation
-## Firewall Setup
-
-Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow access to TCP port ```9990```.
-
-## Bootstrap
-
-Installing, running and testing FITeagle 2 is as easy as executing:
-
-    curl -fsSL fiteagle.org/bootstrap | bash -s init deployFT2 deployFT2sfa testFT2sfa
-
-After about 3 to 10 minutes everything should work.
-
-## Setup certificate
-
-In order to officially join a federation, a proper certificate has to be created. For this edit the files ```bootstrap/bin/createNewServerCert.cfg``` and ```bootstrap/bin/createNewServerCert.sh``` and execute the later using the password ```jetty6```. 
-Then, copy one file (```cp ssl.keystore server/wildfly/standalone/configuration/jetty-ssl.keystore```) and restart FITeagle (```./bootstrap/fiteagle.sh restartJ2EE```).
-Now the FITeagle should use the new certificate. Test it by opening [https://localhost:8443](https://localhost:8443) and look at the certificate.
-
-## Setup meta information
-
-First, edit the file ```.fiteagle/fiteagle.properties``` and change the name spaces to the one that applies to your setup.
-
-Now update your Testbed-Ontology and your needed Config-Files with the given methods [here](https://github.com/FITeagle/api/blob/master/README.md)
-
-In order to get a properly working adapter/testbed/service/sfa please read the respective README of each component you want to deploy:
-[SFA](https://github.com/FITeagle/sfa) | [Adapter](https://github.com/FITeagle/adapters) | 
-[Testbed-Ontology](https://github.com/FITeagle/core)
-## Setup resources
