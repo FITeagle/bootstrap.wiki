@@ -1,6 +1,8 @@
 # Table of Contents
 
-* [Native installation](#Native installation)
+* [Native installation](#Native-installation)
+** [Firewall Setup](#Firewall-Setup)
+* [Docker deployment](#Docker-deployment)
 
 # Preface
 
@@ -57,6 +59,7 @@ In order to get a properly working adapter/testbed/service/sfa please read the r
 ## Setup resources
 
 # Docker deployment
+
 **Note**: for the docker deployment a x64 based linux system is needed.
 ## Preperation
  * install docker. for ubuntu type ```apt-get install docker-io```
