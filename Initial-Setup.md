@@ -6,6 +6,8 @@
   * [Bootstrap](#bootstrap)
   * [Folder layout](#folders)
   * [Create certificate](#setup-certificate)
+  * [Create meta information](#setup-meta-information)
+  * [Create resources](#setup-resources)
 * [Docker deployment](#docker-deployment)
 
 # Preface
@@ -60,7 +62,10 @@ Now update your Testbed-Ontology and your needed Config-Files with the given met
 In order to get a properly working adapter/testbed/service/sfa please read the respective README of each component you want to deploy:
 [SFA](https://github.com/FITeagle/sfa) | [Adapter](https://github.com/FITeagle/adapters) | 
 [Testbed-Ontology](https://github.com/FITeagle/core)
+
 ## Setup resources
+
+A detailed guide on how to integrate new resources / services is shown on [on this wiki page](../How-to-write-an-adapter).
 
 # Docker deployment
 
