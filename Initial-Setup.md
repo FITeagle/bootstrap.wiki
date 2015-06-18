@@ -1,3 +1,9 @@
+# Table of Contents
+
+* [Native installation](#Native installation)
+
+# Preface
+
 There are multiple ways to install FITeagle 2:
  * Native installation with maven for **development**
  * Docker based deployment for **production**
