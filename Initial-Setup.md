@@ -25,7 +25,7 @@ Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow 
 ## Bootstrap
 Installing, running and testing FITeagle 2 is as easy as executing:
 
-    curl -fsSL fiteagle.org/bootstrap | bash -s init deployFT2 deployFT2sfa testFT2sfa
+    curl -fsSkL fiteagle.org/bootstrap | bash -s init deployFT2 deployFT2sfa testFT2sfa
 
 This should look like this:
 
