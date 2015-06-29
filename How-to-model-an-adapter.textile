@@ -1,7 +1,8 @@
 h3. The Following depicts a simple example on how to model a motor adapter:
 
-In the following we describe step by step how to semantically describe an adapter and its resources. At the beginning we have to define used prefixes: 
-bc.
+In the following we describe step by step how to semantically describe an adapter and its resources. At the beginning we have to define used prefixes:
+ 
+bc..
 @prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:           <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:           <http://www.w3.org/2001/XMLSchema#> .
