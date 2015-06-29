@@ -1,7 +1,6 @@
 h3. The Following depicts a simple example on how to model a motor adapter:
 
 In the following we describe step by step how to semantically describe an adapter and its resources. At the beginning we have to define used prefixes: 
-
 bc.
 @prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:           <http://www.w3.org/2002/07/owl#> .
@@ -24,15 +23,14 @@ motorgarage:MotorGarage
         omn-lifecycle:implements   motor:Motor .
 
 
-After describing the adapter we have to describe the resources managed by this adapter. In the following example we see that we have a Resource from type Class, its label is Motor and is implemented by MotorGarage which is our adapter:
- 
+After describing the adapter we have to describe the resources managed by this adapter. In the following example we see that we have a Resource from type Class, its label is Motor and is implemented by MotorGarage which is our adapter: 
 bc.
 motor:Motor
         a                            owl:Class ;
         rdfs:label                   "Motor"@en ;
         rdfs:subClassOf              omn:Resource ;
         omn-lifecycle:implementedBy  motorgarage:MotorGarage .
- 
+
 
 Our Motor has many properties: manufacturer, throttle, isDynamic, rpm and maxRpm. The domain of each property is the Motor. This means the subject of such a triples should be an instance of the resource Motor. The value of the properties could be string or integer or boolean or something else. In case of the property manufacturer the type is string. It could be configured by using rdfs:range 
         
