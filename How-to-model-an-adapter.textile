@@ -25,7 +25,8 @@ motorgarage:MotorGarage
 
 
 After describing the adapter we have to describe the resources managed by this adapter. In the following example we see that we have a Resource from type Class, its label is Motor and is implemented by MotorGarage which is our adapter: 
-bc.
+
+bc. 
 motor:Motor
         a                            owl:Class ;
         rdfs:label                   "Motor"@en ;
@@ -35,7 +36,7 @@ motor:Motor
 
 Our Motor has many properties: manufacturer, throttle, isDynamic, rpm and maxRpm. The domain of each property is the Motor. This means the subject of such a triples should be an instance of the resource Motor. The value of the properties could be string or integer or boolean or something else. In case of the property manufacturer the type is string. It could be configured by using rdfs:range 
         
-bc. 
+bc.. 
 motor:manufacturer
         a            owl:DatatypeProperty ;
         a            owl:FunctionalProperty ;
