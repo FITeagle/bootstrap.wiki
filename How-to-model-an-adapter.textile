@@ -1,7 +1,6 @@
 h3. The Following depicts a simple example on how to model a motor adapter:
 
-In the following we describe step by step how to semantically describe an adapter and its resources. 
-At the beginning we have to define used prefixes: 
+In the following we describe step by step how to semantically describe an adapter and its resources. At the beginning we have to define used prefixes: 
 
 bc.. @prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:           <http://www.w3.org/2002/07/owl#> .
@@ -12,7 +11,7 @@ bc.. @prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix omn-lifecycle: <http://open-multinet.info/ontology/omn-lifecycle#> .
 @prefix omn-federation: <http://open-multinet.info/ontology/omn-federation#> .
 @prefix wgs:           <http://www.w3.org/2003/01/geo/wgs84_pos#> .
-p.
+
 
 Then we have to describe the adapter itself. The semantic description consists of Subject representing the described entity, Predicate presenting entity's property and Object presenting the associated value. In our example, the Subject of the following triples is MotorGarage . It has many properties to describe it such as @a@ which is an abbreviation for the property @rdf:type@ . The value of this property is @owl:Class@ . This triple means that @MotorGarage@ is from type Class. If properties are belonging to the same Subject, the triples are separated by semicolons. The third triples in the following example means that MotorGarage is a Adapter. The fourth and last triples describing the adapter means that MotorGarage implements a Motor. Motor is the resource managed by this adapter. Note that this part of the description finishes with dot. It means that the description of previous Subject is finished.
  
