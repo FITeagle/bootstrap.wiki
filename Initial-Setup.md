@@ -52,6 +52,8 @@ curl -fsSL https://github.com/FITeagle/bootstrap/raw/master/bin/docker_watcher.s
 ```
 now the FITeagle2 service is reachable via [https://localhost:8443/](https://localhost:8443/)
 
+Please refer to the more detailed [instructions](Run-as-Docker) how to configure thr Docker based FITeagle instance.
+
 # Configuration
 
 ## Folders
