@@ -37,31 +37,20 @@ After about 3 to 10 minutes everything has been downloaded, extracted, configure
 
 ![](img/fiteagle_install_sfa_check.png)
 
-## Docker deployment
+## Quick-Start Docker deployment
 
 **Note**: for the docker deployment a x64 based linux system is needed.
 ## Preperation
  * install docker. for ubuntu type ```apt-get install docker-io```
  * Allow a single incoming TCP connection that will be forwared to the running fiteagle docker image. 
 
-## Docker image creation and execution
-currently there is no pre-build version available in the docker hub however a `Dockerfile` is provided to easily build your own Docker image. 
-The `Dockerfile` uses the bootstrap script to install the dependencies and the latest FITeagle binaries from our snapshot repository. 
 
-```shell
-git clone https://github.com/FITeagle/bootstrap.git fiteagle-bootstrap
-cd fiteagle-bootstrap/docker
-docker build --no-cache --tag=fiteagle2bin .
-docker run -d --name=ft2 -p 8443:8443
-```
-now the FITeagle2 service is reachable via [https://localhost:8443/](https://localhost:8443/)
-
-## helper script
 We provide a script to setup, deploy and maintain a Docker installation of FITeagle. 
 Start the process by running 
 ```
 curl -fsSL https://github.com/FITeagle/bootstrap/raw/master/bin/docker_watcher.sh | bash -s -- -f
 ```
+now the FITeagle2 service is reachable via [https://localhost:8443/](https://localhost:8443/)
 
 # Configuration
 
