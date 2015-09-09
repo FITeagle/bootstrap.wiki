@@ -9,7 +9,9 @@ apt-get install docker-io
 The installation is done using a helper sctipt (```bin/docker_watcher.sh```) that will create, update and run the Docker container.
  - create a working directory (e.g. ```mkdir /opt/fiteagle && cd /opt/fiteagle ```)
  - checkout the [bootstrap repository](https://github.com/FITeagle/bootstrap) ```git clone https://github.com/FITeagle/bootstrap.git```
- - ```ln -s bootstrap/bin/docker_watcher.sh .```
+ - create symlink to helper script ```ln -s bootstrap/bin/docker_watcher.sh .```
+ - create fiteagle configuration files in (default: $PWD/dot_fitagle/)
+ - create & run FITeagle docker ```sudo ./docker_watcher.sh -f```
 
 
 ## configuration
