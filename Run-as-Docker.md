@@ -13,10 +13,18 @@ The installation is done using a helper sctipt (```bin/docker_watcher.sh```) tha
  - create fiteagle configuration files in (default: ```$PWD/dot_fitagle/```)
  - create & run FITeagle docker ```sudo ./docker_watcher.sh -f```
 
-
-## configuration
+## configuration of deployment script
 There are various configuration options that can be changed via a configuration file (```docker_watcher.conf```) in the current directory where the helper script is executed.
-
+```
+_CONFIG_TRIGGER_FILE="/tmp/fiteagle_integration-ok.txt"
+_CONFIG_LOCAL_BUILD_PATH=$(dirname `readlink -f $0`)/../docker/Dockerfile
+_CONFIG_LOCAL_BUILD=0
+_CONFIG_DOT_FITEAGLE="${PWD}/dot_fiteagle"
+_CONFIG_FAST_REBUILD_FROM_CACHE=0
+_CONFIG_EXPOSE_PORT_ARGS="-p 8443:8443"
+_CONFIG_DOCKER_IMAGE_NAME="fiteagle2bin"
+```
+ - ```_CONFIG_TRIGGER_FILE``` this file can be used to automatically rebuild the docker container. When this file is present when tzhe script is executed then the docker container will be rebuild. 
 
 ## manual Docker image creation and execution
 currently there is no pre-build version available in the docker hub however a `Dockerfile` is provided to easily build your own Docker image. 
