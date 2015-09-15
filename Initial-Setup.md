@@ -15,6 +15,7 @@
 
 There are multiple ways to install FITeagle 2:
  * Native installation with maven for **development**
+ * Native installation with binaries for **production**
  * Docker based deployment for **production**
 
 ## Firewall Setup
@@ -23,11 +24,15 @@ Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow 
 
 # Installation
 
-## Source deployment
+## Source and Binary Deployment
 
 Installing, running and testing FITeagle 2 is as easy as executing:
 
+    # Source based
     curl -fsSkL fiteagle.org/bootstrap | bash -s init deployFT2 deployFT2sfa testFT2sfa
+    # Binary based
+    curl -fsSkL fiteagle.org/bootstrap | bash -s init deployFT2binary deployFT2sfaBinary startJ2EE
+
 
 This should look like this:
 
