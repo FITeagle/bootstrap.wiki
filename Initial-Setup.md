@@ -143,13 +143,9 @@ In order to configure which CAs are trusted wrt to user certificates, please hav
 
 ## Setup meta information
 
-To setup information about the testbed, edit the file ```.fiteagle/fiteagle.properties``` and change the name spaces to the one that applies to your setup.
+To setup information about the testbed, edit the file ```~/.fiteagle/fiteagle.properties``` and ```~/.fiteagle/Federation.ttl```and change the name spaces to the one that applies to your setup.
 
-Now update your Testbed-Ontology and your needed Config-Files with the given methods [here](https://github.com/FITeagle/api/blob/master/README.md)
-
-In order to get a properly working adapter/testbed/service/sfa please read the respective README of each component you want to deploy:
-[SFA](https://github.com/FITeagle/sfa) | [Adapter](https://github.com/FITeagle/adapters) | 
-[Testbed-Ontology](https://github.com/FITeagle/core)
+Further information about the property files are documented [here](https://github.com/FITeagle/api/blob/master/README.md)
 
 ## Setup resources
 
