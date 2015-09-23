@@ -3,8 +3,9 @@
 * [Preface](#preface)
   * [Firewall Setup](#firewall-Setup)
 * [Installation](#installation)
-  * [Source deployment](#source-deployment)
+  * [Native deployment](#native-deployment)
   * [Docker deployment](#docker-deployment)
+* [Further Testing](#further-testing)
 * [Configuration](#configuration)
   * [Folder layout](#folders)
   * [Create certificate](#setup-certificate)
@@ -24,7 +25,7 @@ Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow 
 
 # Installation
 
-## Source and Binary Deployment
+## Native Deployment
 
 Installing, running and testing FITeagle 2 is as easy as executing:
 
