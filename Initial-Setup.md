@@ -31,8 +31,7 @@ Installing, running and testing FITeagle 2 is as easy as executing:
     # Source based
     curl -fsSkL fiteagle.org/bootstrap | bash -s init deployFT2 deployFT2sfa testFT2sfa
     # Binary based
-    curl -fsSkL fiteagle.org/bootstrap | bash -s init deployFT2binary deployFT2sfaBinary startJ2EE
-
+    bash <(curl -fsSkL fiteagle.org/sfa)
 
 This should look like this:
 
@@ -49,7 +48,6 @@ After about 3 to 10 minutes everything has been downloaded, extracted, configure
  * install docker. for ubuntu type ```apt-get install docker-io```
  * Allow a single incoming TCP connection that will be forwared to the running fiteagle docker image. 
 
-
 We provide a script to setup, deploy and maintain a Docker installation of FITeagle. 
 Start the process by running 
 ```
@@ -59,16 +57,62 @@ now the FITeagle2 service is reachable via [https://localhost:8443/](https://loc
 
 Please refer to the more detailed [instructions](Run-as-Docker) how to configure thr Docker based FITeagle instance.
 
+# Further Testing
+
+After FITeagle has been downloaded, configured and tested, you can further test the installation using SFA specific user tools:
+
+1. Execute ```./bootstrap/fiteagle.sh runJfed```
+2. Login using the certificate located at ```integration-test/conf/cli.pem``` and use the password ```testing1```
+3. Click on "New" > "RSpec Editor"
+4. Paste the following RSpec
+```
+<rspec type="request" xmlns="http://www.geni.net/resources/rspec/3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.geni.net/resources/rspec/3 http://www.geni.net/resources/rspec/3/request.xsd ">
+    <node client_id="motor-2"
+        component_id="urn:publicid:IDN+localhost+node+http%3A%2F%2Flocalhost%2Fresource%2FMotorGarage-1"
+        component_manager_id="urn:publicid:IDN+localhost+authority+cm" component_name="MotorGarage-1">
+        <sliver_type name="http://open-multinet.info/ontology/resource/motor#Motor"/>
+        <location x="410.0"
+            xmlns="http://jfed.iminds.be/rspec/ext/jfed/1" y="185.0"/>
+        <interface client_id="motor-1:if0">
+            <ip address="192.168.0.2" netmask="255.255.255.0" type="ipv4"/>
+        </interface>
+    </node>
+    <node client_id="motor-1"
+        component_id="urn:publicid:IDN+localhost+node+http%3A%2F%2Flocalhost%2Fresource%2FMotorGarage-1"
+        component_manager_id="urn:publicid:IDN+localhost+authority+cm" component_name="MotorGarage-1">
+        <sliver_type name="http://open-multinet.info/ontology/resource/motor#Motor"/>
+        <location x="10.0"
+            xmlns="http://jfed.iminds.be/rspec/ext/jfed/1" y="185.00000000000003"/>
+        <interface client_id="motor-2:if0">
+            <ip address="192.168.0.1" netmask="255.255.255.0" type="ipv4"/>
+        </interface>
+    </node>
+    <link client_id="link0">
+        <component_manager name="urn:publicid:IDN+localhost+authority+cm"/>
+        <interface_ref client_id="motor-2:if0"/>
+        <interface_ref client_id="motor-1:if0"/>
+        <link_type name="http://open-multinet.info/ontology/resource/link#lan"/>
+    </link>
+</rspec>
+```
+5. Click on "Topology Editor". The result should look like this:
+![](img/jfed_motor-network.png)
+6. Click on "Run" > Name: some string > no project > "Start Experiment". The result should look like this:
+
+TODO: continue here
+
 # Configuration
 
 ## Folders
 
-The following directories should have been created:
+The following directories should have been created (depending on the type of chosen setup, some might be missing):
 
  * **adapters**: The southbound resource adaption layer.
  * **api**: A lightweight shared API specification for each FITeagle module.
  * **bootstrap**: Everything needed to get everything up and running as quick as possible. E.g., the script you executed above.
  * **core**: The core modules used in FITeagle. E.g., user management, reservations, configuration, authentication, ...
+ * **integration-test**: Used for testing purposes, also includes a test certificate
  * **native**: Everything native to FITeagle that does not relate to other standards.
  * **server**: The running WildFly installation, log files, etc.
  * **sfa**: The SFA northbound delivery mechanism.
@@ -76,11 +120,7 @@ The following directories should have been created:
 
 ## Setup certificate
 
-In order to officially join a federation, some security measures have to be conducted.
-
-### Own certificate
-
-A proper certificate has to be created first. For this:
+For local testing a dummy server certificate had been created. In order to officially join a federation, you have to create a new one:
 
 1. Edit the file ```bootstrap/bin/createNewServerCert.cfg``` 
 2. Edit the file ```bootstrap/bin/createNewServerCert.sh``` 
@@ -88,6 +128,11 @@ A proper certificate has to be created first. For this:
 4. Execute ```cp ssl.keystore server/wildfly/standalone/configuration/jetty-ssl.keystore```) 
 5. Restart FITeagle: ```./bootstrap/fiteagle.sh restartJ2EE```.
 6. Test it by opening [https://localhost:8443](https://localhost:8443) and look at the certificate.
+7. Send the public certificate to the federation operator
+
+### Own certificate
+
+For local testing a dummy server certificate had been created. It is located at ```integration-test/conf/cli.pem``` and the password is ```testing1```. In order to officially use a federation, you have to create a new by going to the Identity Provider of your federation.
 
 ### Trusted CAs
 
