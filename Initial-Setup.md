@@ -1,7 +1,8 @@
 # Table of Contents
 
 * [Preface](#preface)
-  * [Firewall Setup](#firewall-Setup)
+  * [Firewall Setup](#firewall-setup)
+  * [Software Setup](#software-setup)
 * [Installation](#installation)
   * [Native deployment](#native-deployment)
   * [Docker deployment](#docker-deployment)
@@ -22,6 +23,18 @@ There are multiple ways to install FITeagle 2:
 ## Firewall Setup
 
 Allow incoming TCP connections to port ```8443``` (SSL). In particular disallow access to TCP port ```9990```.
+
+## Software Setup
+
+Depending on the type of system and type of installation, some software packages have to be installed. Here is an example for Ubuntu 14.04 for a binary installation:
+
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-add-repository ppa:andrei-pozolotin/maven3
+    sudo apt-get update
+    sudo apt-get install oracle-java8-installer maven3 unzip
+    sudo adduser fiteagle 
+    su fiteagle
+    cd
 
 # Installation
 
