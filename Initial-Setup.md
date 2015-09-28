@@ -56,6 +56,7 @@ After about 3 to 10 minutes everything has been downloaded, extracted, configure
 ![](img/fiteagle_install_sfa_check.png)
 
 It's probably a good idea to make the start of FITeagle permanent on this system. An example for Ubuntu 14.04:
+
     sudo ln -s /home/fiteagle/bootstrap/bin/fiteagled /etc/init.d/fiteagled
     sudo update-rc.d fiteagled defaults
 
