@@ -80,7 +80,7 @@ Please refer to the more detailed [instructions](Run-as-Docker) how to configure
 
 After FITeagle has been downloaded, configured and tested, you can further test the installation using SFA specific user tools:
 
-1. Execute ```./bootstrap/fiteagle.sh runJfed```
+1. Execute ```./bootstrap/fiteagle.sh runJfed``` or download the client from http://jfed.iminds.be
 2. Login using the certificate located at ```integration-test/conf/cli.pem``` and use the password ```testing1```
 3. Click on "New" > "RSpec Editor"
 4. Paste the following RSpec
@@ -118,8 +118,11 @@ After FITeagle has been downloaded, configured and tested, you can further test 
 5. Click on "Topology Editor". The result should look like this:
 ![](img/jfed_motor-network.png)
 6. Click on "Run" > Name: some string > no project > "Start Experiment". The result should look like this:
-
 TODO: continue here
+7. Now a topology of resources have been provisioned. 
+TODO: write about REST, FRCP, and OML interface here
+8. Finally, to release the resources again, click on...
+TODO: add final screenshot here
 
 # Configuration
 
