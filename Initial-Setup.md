@@ -115,14 +115,17 @@ After FITeagle has been downloaded, configured and tested, you can further test 
     </link>
 </rspec>
 ```
-5. Click on "Topology Editor". The result should look like this:
-![](img/jfed_motor-network.png)
-6. Click on "Run" > Name: some string > no project > "Start Experiment". The result should look like this:
-TODO: continue here
-7. Now a topology of resources have been provisioned. 
-TODO: write about REST, FRCP, and OML interface here
-8. Finally, to release the resources again, click on...
-TODO: add final screenshot here
+5. Click on "Topology Editor", click on "Run" > Name: firstTest > no project. It should look like this:
+![](img/jfed_prepare.png)
+6. Press on "Start Experiment", this should look like this:
+![](img/jfed_init.png)
+![](img/jfed_done.png)
+![](img/jfed_slivers.png)
+7. Now a topology of resources have been provisioned. Depending on the resource, the next phase is the control of the instances. This could be an SSH login to a VM or a managed control of the resources via FRCP or REST. One example is
+```curl -kH "Accept: text/turtle" https://localhost:8443/native/api/resources/MotorGarage-1```
+to get information about the MotorGarage resources. It's also possible to add and change information this way.
+8. Finally, to release the resources again, click on "Terminate" in the GUI. This should look like this:
+![](img/jfed_stop.png)
 
 # Configuration
 
