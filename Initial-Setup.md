@@ -7,6 +7,7 @@
   * [Native deployment](#native-deployment)
   * [Docker deployment](#docker-deployment)
 * [Further Testing](#further-testing)
+* [New Adapter](#new-adapter)
 * [Configuration](#configuration)
   * [Folder layout](#folders)
   * [Create certificate](#setup-certificate)
@@ -126,6 +127,34 @@ After FITeagle has been downloaded, configured and tested, you can further test 
 to get information about the MotorGarage resources. It's also possible to add and change information this way.
 8. Finally, to release the resources again, click on "Terminate" in the GUI. This should look like this:
 ![](img/jfed_stop.png)
+
+# New Adapter
+
+To create and test a new resource adapter, follow this:
+
+* Checkout the sources and go to the directory:
+```git clone https://github.com/fiteagle/adapters/ && cd adapters```
+
+* Create new adapter:
+```./createNewAdapter.sh Coffeemachine coffee Coffee coffee```
+
+* Test that it works:
+```cd coffee && mvn test package```
+
+* Deploy the adapter to a running FITeagle instance (or copy the file ```target/coffee.war``` to the proper directory):
+```mvn wildfly:deploy```
+
+* Provision and test the resource using the workflow above with the following RSpec:
+```
+<rspec type="request" xmlns="http://www.geni.net/resources/rspec/3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.geni.net/resources/rspec/3 http://www.geni.net/resources/rspec/3/request.xsd ">
+    <node client_id="coffee-1"
+        component_id="urn:publicid:IDN+localhost+node+http%3A%2F%2Flocalhost%2Fresource%2FCoffeemachineGarage-1"
+        component_manager_id="urn:publicid:IDN+localhost+authority+cm" component_name="Coffeemachine-1">
+        <sliver_type name="http://open-multinet.info/ontology/resource/coffee#Coffee"/>
+    </node>
+</rspec>
+```
 
 # Configuration
 
