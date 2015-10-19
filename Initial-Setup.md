@@ -157,8 +157,7 @@ To create and test a new resource adapter, follow this:
 </rspec>
 ```
 
-6. This should result in:
-![](img/jfed_latte.png)
+This should result in: ![](img/jfed_latte.png)
 
 # Configuration
 
