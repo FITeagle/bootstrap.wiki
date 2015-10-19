@@ -136,7 +136,7 @@ To create and test a new resource adapter, follow this:
 ```git clone https://github.com/fiteagle/adapters/ && cd adapters```
 
 * Create new adapter:
-```./createNewAdapter.sh Coffeemachine coffee Coffee coffee```
+```./createNewAdapter.sh CoffeeMachine Coffee```
 
 * Test that it works:
 ```cd coffee && mvn test package```
