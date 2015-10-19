@@ -1,0 +1,18 @@
+@startuml
+actor "User" as User
+
+
+boundary "XML-RPC" as XML
+note over XML : SFA_AM_Servlet
+
+control "SFA" as SFA
+note over SFA : SFA_AM
+
+database "DB" as DB
+boundary "Adapter" as Adapter
+entity "Resource" as resource
+
+== List Resources ==
+User -> XML: ListResources()
+
+@enduml
