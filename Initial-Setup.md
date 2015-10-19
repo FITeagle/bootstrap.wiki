@@ -146,13 +146,14 @@ To create and test a new resource adapter, follow this:
 
 * Provision and test the resource using the workflow above with the following RSpec:
 ```
-<rspec type="request" xmlns="http://www.geni.net/resources/rspec/3"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.geni.net/resources/rspec/3 http://www.geni.net/resources/rspec/3/request.xsd ">
-    <node client_id="coffee-1"
-        component_id="urn:publicid:IDN+localhost+node+http%3A%2F%2Flocalhost%2Fresource%2FCoffeemachineGarage-1"
-        component_manager_id="urn:publicid:IDN+localhost+authority+cm" component_name="Coffeemachine-1">
-        <sliver_type name="http://open-multinet.info/ontology/resource/coffee#Coffee"/>
-    </node>
+<?xml version="1.0" encoding="UTF-8"?>
+<rspec type="request" xmlns="http://www.geni.net/resources/rspec/3">
+  <node client_id="coffee-1" 
+        component_name="CoffeeMachine-1"
+        component_manager_id="urn:publicid:IDN+localhost+authority+cm" 
+        component_id="urn:publicid:IDN+localhost+node+http%3A%2F%2Flocalhost%2Fresource%2FCoffeeMachine-1+Coffee">
+    <sliver_type name="http://open-multinet.info/ontology/resource/coffee#Coffee"/>
+  </node>
 </rspec>
 ```
 
