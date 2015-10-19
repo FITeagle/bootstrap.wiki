@@ -148,7 +148,7 @@ To create and test a new resource adapter, follow this:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <rspec type="request" xmlns="http://www.geni.net/resources/rspec/3">
-  <node client_id="coffee-1" 
+  <node client_id="LatteMacchiato" 
         component_name="CoffeeMachine-1"
         component_manager_id="urn:publicid:IDN+localhost+authority+cm" 
         component_id="urn:publicid:IDN+localhost+node+http%3A%2F%2Flocalhost%2Fresource%2FCoffeeMachine-1+Coffee">
@@ -156,6 +156,8 @@ To create and test a new resource adapter, follow this:
   </node>
 </rspec>
 ```
+* This should result in:
+![](img/jfed_latte.png)
 
 # Configuration
 
