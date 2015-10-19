@@ -122,7 +122,7 @@ After FITeagle has been downloaded, configured and tested, you can further test 
 ![](img/jfed_init.png)
 ![](img/jfed_done.png)
 ![](img/jfed_slivers.png)
-7. Now a topology of resources have been provisioned. Depending on the resource, the next phase is the control of the instances. This could be an SSH login to a VM or a managed control of the resources via FRCP or REST. One example is
+7. Now a topology of resources have been provisioned. Depending on the resource, the next phase is the control of the instances. This could be an SSH login to a VM or a managed control of the resources via FRCP or REST. Depending on the additional installed APIs/Delivery Mechanisms, one example would be:
 ```curl -kH "Accept: text/turtle" https://localhost:8443/native/api/resources/MotorGarage-1```
 to get information about the MotorGarage resources. It's also possible to add and change information this way.
 8. Finally, to release the resources again, click on "Terminate" in the GUI. This should look like this:
