@@ -52,7 +52,7 @@ This should look like this:
 
 ![](img/fiteagle_install_command.png)
 
-After about 3 to 10 minutes everything has been downloaded, extracted, configured at tested. As a result, the SFA tests should all be green and pop up on your screen:
+After about 3 to 10 minutes everything has been downloaded, extracted, configured and tested. As a result, the SFA tests should all be green and pop up on your screen:
 
 ![](img/fiteagle_install_sfa_check.png)
 
