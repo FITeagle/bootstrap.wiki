@@ -132,19 +132,19 @@ to get information about the MotorGarage resources. It's also possible to add an
 
 To create and test a new resource adapter, follow this:
 
-* Checkout the sources and go to the directory:
+1. Checkout the sources and go to the directory:
 ```git clone https://github.com/fiteagle/adapters/ && cd adapters```
 
-* Create new adapter:
+2. Create new adapter:
 ```./createNewAdapter.sh CoffeeMachine Coffee```
 
-* Test that it works:
+3. Test that it works:
 ```cd coffee && mvn test package```
 
-* Deploy the adapter to a running FITeagle instance (or copy the file ```target/coffee.war``` to the proper directory):
+4. Deploy the adapter to a running FITeagle instance (or copy the file ```target/coffee.war``` to the proper directory):
 ```mvn wildfly:deploy```
 
-* Provision and test the resource using the workflow above with the following RSpec:
+5. Provision and test the resource using the workflow above with the following RSpec:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <rspec type="request" xmlns="http://www.geni.net/resources/rspec/3">
@@ -156,7 +156,8 @@ To create and test a new resource adapter, follow this:
   </node>
 </rspec>
 ```
-* This should result in:
+
+6. This should result in:
 ![](img/jfed_latte.png)
 
 # Configuration
