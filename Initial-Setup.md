@@ -139,7 +139,7 @@ To create and test a new resource adapter, follow this:
 ```./createNewAdapter.sh CoffeeMachine Coffee```
 
 3. Test that it works:
-```cd coffee && mvn test package```
+```cd coffee && mvn clean test package```
 
 4. Deploy the adapter to a running FITeagle instance (or copy the file ```target/coffee.war``` to the proper directory):
 ```mvn wildfly:deploy```
